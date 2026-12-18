@@ -9,6 +9,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[2]
 RAW_PATH = PROJECT_DIR / "data" / "raw" / "option_dataset.parquet.gzip"
 PANEL_PATH = PROJECT_DIR / "data" / "processed" / "panel.parquet"
 DAILY_PATH = PROJECT_DIR / "data" / "processed" / "daily.parquet"
+REGIME_PATH = PROJECT_DIR / "data" / "processed" / "regime_probs.parquet"
 RESULTS_DIR = PROJECT_DIR / "results"
 
 # --- Task 1: filters -----------------------------------------------------------
@@ -31,5 +32,10 @@ MOVE_LABELS = ["below -1%", "-1% to 0", "0 to 1%", "above 1%"]
 # --- Task 1: evaluation protocol -----------------------------------------------
 TRAIN_MONTHS = 36
 N_TEST_MONTHS = 84
+
+# --- Task 2: regimes -----------------------------------------------------------
+REGIME_QUANTILE = 0.80  # turbulent: VOV above this quantile of the training window
+REGIME_VIX = 19.0       # alternative definition (Cao, Chen and Hull, 2020)
+SNIPPET_TAU = 0.005     # threshold of the router snippet in the brief
 
 SEED = 42
